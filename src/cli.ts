@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { Command } from "commander";
+import { judge, printJudgeSummary } from "./commands/judge.js";
 
 const program = new Command();
 
@@ -10,17 +11,22 @@ program
 
 program
   .command("judge")
-  .description("Judge a candidate patch against a repo and task. Core implementation pending.")
+  .description("Judge a candidate patch against a repo and task.")
   .requiredOption("--repo <path>", "Repository path")
   .requiredOption("--task <path>", "Task description path")
   .requiredOption("--patch <path>", "Patch file path")
-  .action((opts) => {
-    console.log("MergeCode judge spine is specified in docs/build-plan.md.");
-    console.log(`Repo: ${opts.repo}`);
-    console.log(`Task: ${opts.task}`);
-    console.log(`Patch: ${opts.patch}`);
-    process.exitCode = 2;
+  .option("--config <path>", "mergecode.yaml path")
+  .option("--keep-workspace", "Keep temp workspace after judging")
+  .option("--no-report", "Do not write .mergecode report files")
+  .action(async (opts) => {
+    try {
+      const run = await judge(opts);
+      printJudgeSummary(run);
+      process.exitCode = run.verdict === "MERGE" ? 0 : run.verdict === "REQUEST_CHANGES" ? 1 : 2;
+    } catch (err) {
+      console.error(err instanceof Error ? err.message : String(err));
+      process.exitCode = 2;
+    }
   });
 
 program.parse(process.argv);
-

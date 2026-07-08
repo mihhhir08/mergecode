@@ -90,11 +90,30 @@ MergeCode is designed to demonstrate:
 - reproducible harness design
 - clear product thinking around an urgent developer-tooling problem
 
-## Status
+## Install Locally
 
-Design-first repository. Core implementation comes next.
+```bash
+git clone https://github.com/mihhhir08/mergecode
+cd mergecode
+npm install
+npm run build
+npm link
+```
+
+## Current Status
+
+The first shippable spine is implemented:
+
+- patch application in an isolated temp workspace
+- verification command runner
+- unified diff parser
+- deleted assertion / skipped test detection
+- dependency, config, and CI risk detection
+- weighted merge-worthiness rubric
+- Markdown report under `.mergecode/runs/<id>/report.md`
+
+This is intentionally not the final research-grade benchmark yet. It is the first real, demoable core.
 
 ## License
 
 MIT
-
